@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ақерке Амангелді</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: таза, заманауи, сенімді — жеке визитка
+   IDEA: фонсыз фото көк карточкадан «шығып тұрады» (3D pop-out), артында өсіп жатқан график
+   PICTURE: фото + артындағы шамдар (свечи) мен өсу сызығы, саусақпен қисаяды
+   COLOUR and TYPE: ақ фон, кобальт көк, қара мәтін; Montserrat + Inter
+   LAYOUT: бір баған: 3D фото → аты → сипаттама → үш батырма */
+:root{color-scheme:light;--bg:#f3f5fc;--bg2:#e6ebfa;--blue:#1d4ed8;--blue2:#3b82f6;--ink:#0d1530;--mute:#56607a;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(120% 60% at 50% 0%,#ffffff 0%,var(--bg) 55%,var(--bg2) 100%) fixed}
+.pat{position:fixed;inset:0;pointer-events:none;opacity:.5}
+main{position:relative;max-width:480px;margin:0 auto;padding:18px 20px 32px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* 3D hero */
+.stage{width:100%;perspective:900px;margin-bottom:22px}
+.hero{position:relative;width:min(100%,360px);aspect-ratio:360/380;margin:0 auto;transform-style:preserve-3d;transition:transform .25s ease-out}
+.frame{position:absolute;left:7%;right:7%;top:34%;bottom:0;border-radius:28px;transform:translateZ(0);
+ background:linear-gradient(160deg,#3b82f6 0%,#1d4ed8 55%,#1e3a8a 100%);border:1.5px solid rgba(255,255,255,.6);
+ box-shadow:0 30px 50px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:shine 4.5s ease-in-out 1.6s infinite}
+.glow{position:absolute;left:50%;top:6%;width:72%;aspect-ratio:1;translate:-50% 0;border-radius:50%;transform:translateZ(-40px);
+ background:radial-gradient(circle,rgba(59,130,246,.35) 0%,rgba(59,130,246,.1) 45%,transparent 70%)}
+.ring{position:absolute;left:2%;right:2%;top:2%;height:42%;transform:translateZ(-20px)}
+.ring svg{width:100%;height:100%;overflow:visible}
+.ring .ln{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s ease .4s forwards}
+.person{position:absolute;left:0;right:0;bottom:0;width:100%;transform:translateZ(50px);filter:drop-shadow(0 18px 22px rgba(13,21,48,.35))}
+.badge{position:absolute;right:2%;top:30%;transform:translateZ(80px);background:#fff;color:var(--ink);
+ font:700 12px/1.2 Montserrat,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 10px 24px rgba(13,21,48,.18)}
+.badge b{color:#16a34a}
+.badge2{right:auto;left:0;top:74%;background:var(--ink);color:#fff}
+
+h1{font:800 clamp(26px,7vw,34px)/1.1 Montserrat,sans-serif;margin:0 0 8px;text-wrap:balance}
+.tag{color:var(--blue);font:600 15px/1.3 Montserrat,sans-serif;margin:0 0 14px}
+.about{color:var(--mute);margin:0 0 26px;max-width:34ch}
+.about span{display:block}
+nav{width:100%;display:grid;gap:14px}
+nav a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:16px;text-decoration:none;color:var(--ink);
+ background:var(--card);border:1px solid #dbe2f5;box-shadow:0 6px 18px rgba(13,21,48,.08);text-align:left;transition:transform .15s,background .15s}
+nav a:hover,nav a:focus-visible{background:#eef3ff;transform:translateY(-2px)}
+nav a:active{transform:scale(.98)}
+nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+nav a.main{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent;position:relative;overflow:hidden}
+nav a.main::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.5s ease-in-out 2.2s infinite}
+nav a.main .ic{background:rgba(255,255,255,.18);color:#fff}
+nav a.main:hover{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#eef3ff;color:var(--blue)}
+.ic svg{width:22px;height:22px}
+.t{flex:1;font:600 16px/1.25 Inter,sans-serif}
+.t small{display:block;font-weight:400;font-size:13px;opacity:.75;margin-top:2px}
+.ar{flex:none;opacity:.6}
+footer{margin-top:34px;color:var(--mute);font-size:13px}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+.cd{transform-box:fill-box;transform-origin:bottom;animation:grow .5s ease both}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+@keyframes rise{from{opacity:0;transform:translateZ(50px) translateY(60px) scale(.92)}}
+@keyframes pop{from{opacity:0;transform:translateZ(0) scale(.6)}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:no-preference){
+ .frame{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+ .glow,.ring{animation:fade 1s ease .2s both}
+ .person{animation:rise 1s cubic-bezier(.2,.9,.3,1) .35s both}
+ .badge{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) 1.1s both}
+ .badge2{animation-delay:1.3s}
+ h1{animation:fade .6s ease .8s both}.tag{animation:fade .6s ease .95s both}.about{animation:fade .6s ease 1.05s both}
+ nav a{animation:fade .6s ease both}nav a:nth-child(1){animation-delay:1.2s}nav a:nth-child(2){animation-delay:1.32s}nav a:nth-child(3){animation-delay:1.44s}
+ footer{animation:fade .6s ease 1.6s both}
+ .stage.idle .hero{animation:float 5s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){.ring .ln{stroke-dashoffset:0;animation:none}.cd{animation:none}.frame::after,nav a.main::after{animation:none}}
+</style>
+</head>
+<body>
+<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c9d3ee" stroke-width="1"/></pattern><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="100%" height="100%" fill="url(#fd)"/></mask></defs><rect width="100%" height="100%" fill="url(#p)" mask="url(#m)"/></svg>
+<main>
+ <div class="stage" id="stage">
+  <div class="hero" id="hero">
+   <div class="glow"></div>
+   <div class="ring"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true" opacity=".55"><g class="cd" style="animation-delay:0.20s"><line x1="19" y1="64" x2="19" y2="116" stroke="#16a34a" stroke-width="1.5"/><rect x="14" y="70" width="10" height="40" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.26s"><line x1="45" y1="54" x2="45" y2="118" stroke="#ef4444" stroke-width="1.5"/><rect x="40" y="60" width="10" height="52" rx="2" fill="#ef4444"/></g><g class="cd" style="animation-delay:0.32s"><line x1="71" y1="42" x2="71" y2="96" stroke="#16a34a" stroke-width="1.5"/><rect x="66" y="48" width="10" height="42" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.38s"><line x1="97" y1="50" x2="97" y2="100" stroke="#ef4444" stroke-width="1.5"/><rect x="92" y="56" width="10" height="38" rx="2" fill="#ef4444"/></g><g class="cd" style="animation-delay:0.44s"><line x1="123" y1="34" x2="123" y2="92" stroke="#16a34a" stroke-width="1.5"/><rect x="118" y="40" width="10" height="46" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.50s"><line x1="149" y1="24" x2="149" y2="76" stroke="#16a34a" stroke-width="1.5"/><rect x="144" y="30" width="10" height="40" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.56s"><line x1="175" y1="32" x2="175" y2="78" stroke="#ef4444" stroke-width="1.5"/><rect x="170" y="38" width="10" height="34" rx="2" fill="#ef4444"/></g><g class="cd" style="animation-delay:0.62s"><line x1="201" y1="16" x2="201" y2="68" stroke="#16a34a" stroke-width="1.5"/><rect x="196" y="22" width="10" height="40" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.68s"><line x1="227" y1="8" x2="227" y2="56" stroke="#16a34a" stroke-width="1.5"/><rect x="222" y="14" width="10" height="36" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.74s"><line x1="253" y1="0" x2="253" y2="46" stroke="#16a34a" stroke-width="1.5"/><rect x="248" y="6" width="10" height="34" rx="2" fill="#16a34a"/></g><g class="cd" style="animation-delay:0.80s"><line x1="279" y1="4" x2="279" y2="46" stroke="#ef4444" stroke-width="1.5"/><rect x="274" y="10" width="10" height="30" rx="2" fill="#ef4444"/></g><g class="cd" style="animation-delay:0.86s"><line x1="305" y1="-6" x2="305" y2="44" stroke="#16a34a" stroke-width="1.5"/><rect x="300" y="0" width="10" height="38" rx="2" fill="#16a34a"/></g><path class="ln" d="M0 110 C40 100 60 95 90 85 S150 70 180 55 S250 25 320 6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div class="frame"></div>
+   <img class="person" src="person.webp" alt="Ақерке Амангелді">
+   <div class="badge"><b>▲</b> Трейдинг</div>
+   <div class="badge badge2">0-ден бастаймыз</div>
+  </div>
+ </div>
+ <h1>Ақерке Амангелді</h1>
+ <p class="tag">Халал трейдинг | Инвестиция</p>
+ <p class="about"><span>Халал трейдинг жасауды үйретемін</span><span>0-ден бастаушыларға арналған</span></p>
+ <nav>
+  <a class="main" href="https://wa.me/77071032804?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%A2%D1%80%D0%B5%D0%B9%D0%B4%D0%B8%D0%BD%D0%B3%20%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0%20%D0%B0%D2%9B%D0%BF%D0%B0%D1%80%D0%B0%D1%82%20%D0%B0%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">
+   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+   <span class="t">Трейдинг бойынша ақпарат алу үшін<small>WhatsApp-қа жазу</small></span>
+   <span class="ar">›</span>
+  </a>
+  <a href="https://t.me/Akerkeamangeldi">
+   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM8.2 13.9l9.6-6c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-5Z"/></svg></span>
+   <span class="t">Телеграм канал<small>@Akerkeamangeldi</small></span>
+   <span class="ar">›</span>
+  </a>
+  <a href="https://youtube.com/channel/UCOZK0_0RKvnlLIbWxqJG32Q">
+   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></span>
+   <span class="t">Ютуб канал<small>Арнаға жазылу</small></span>
+   <span class="ar">›</span>
+  </a>
+ </nav>
+ <footer>@halal.trader.akerke</footer>
+</main>
+<script>
+{
+ const stage=document.getElementById('stage'),hero=document.getElementById('hero');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let t;
+ const idle=()=>{hero.style.transform='';stage.classList.add('idle')};
+ setTimeout(idle,1800);
+ const tilt=(x,y)=>{ // x,y in -1..1
+  if(still)return;
+  stage.classList.remove('idle');
+  hero.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;
+  clearTimeout(t);t=setTimeout(idle,2500);
+ };
+ const fromPoint=(cx,cy)=>{const r=hero.getBoundingClientRect();tilt(Math.max(-1,Math.min(1,(cx-r.left-r.width/2)/(r.width/2))),Math.max(-1,Math.min(1,(cy-r.top-r.height/2)/(r.height/2))))};
+ window.addEventListener('pointermove',e=>fromPoint(e.clientX,e.clientY));
+ window.addEventListener('touchmove',e=>{const p=e.touches[0];if(p)fromPoint(p.clientX,p.clientY)},{passive:true});
+ window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tilt(Math.max(-1,Math.min(1,e.gamma/25)),Math.max(-1,Math.min(1,(e.beta-45)/25)))});
+}
+</script>
+</body>
+</html>
